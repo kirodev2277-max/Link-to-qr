@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Link to QR</title>
+    <meta
+      name="description"
+      content="Paste any link and instantly generate a clean downloadable QR code."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <p class="badge">Made with AI</p>
+        <h1>Link to QR</h1>
+        <p>
+          Paste a link, generate a QR code, customize colors, and download it as a PNG.
+          Everything runs in your browser.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="qr-form">
+          <label for="link">Your link</label>
+          <div class="input-row">
+            <input
+              id="link"
+              type="url"
+              placeholder="https://example.com"
+              value="https://github.com/kirodev2277-max"
+              required
+            />
+            <button type="submit">Generate</button>
+          </div>
+
+          <div class="controls">
+            <label>
+              Foreground
+              <input id="foreground" type="color" value="#111827" />
+            </label>
+            <label>
+              Background
+              <input id="background" type="color" value="#ffffff" />
+            </label>
+            <label>
+              Size
+              <select id="size">
+                <option value="256">256px</option>
+                <option value="512" selected>512px</option>
+                <option value="768">768px</option>
+              </select>
+            </label>
+          </div>
+        </form>
+
+        <div class="preview">
+          <canvas id="qr-canvas" width="512" height="512" aria-label="Generated QR code"></canvas>
+          <p id="status">Ready</p>
+          <div class="actions">
+            <button id="copy-link" type="button">Copy link</button>
+            <button id="download" type="button">Download PNG</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ideas">
+        <h2>More ideas for this repo</h2>
+        <ul>
+          <li>Add logo-in-the-middle QR codes</li>
+          <li>Add batch generation from a CSV file</li>
+          <li>Add SVG export</li>
+          <li>Add QR history saved locally</li>
+          <li>Add Wi-Fi QR code mode</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
